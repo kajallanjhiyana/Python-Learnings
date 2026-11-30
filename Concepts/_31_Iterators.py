@@ -15,7 +15,7 @@ for i in my_iterator:
     print("i = ",i) #It prints nothing because the iterator has already returned all its elements.
 #! The for loop does not automatically reset an existing iterator.
 
-#Create your own iterator
+#Create your own iterator - 
 #* __iter__() – Returns the iterator object.
 #* __next__() – Returns the next value.
 
@@ -51,5 +51,51 @@ class MyNumbers:
 numbers = MyNumbers(3)
 
 # The for loop repeatedly calls next() until StopIteration occurs.
+for num in numbers:
+    print(num)
+# for num in numbers: #! It will not run Because Iterable and iterator are the same object and your class returns self from __iter__(). It reuses the same iterator, whose current value is already 4.
+#     print(num)
+
+#In below code Iterable and iterator are separate objects
+
+class MyNumbersIterator:
+
+    def __init__(self, limit):
+        self.limit = limit
+        self.current = 1
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current <= self.limit:
+            value = self.current
+            self.current += 1
+            return value
+
+        raise StopIteration
+
+
+class MyNumbers:
+
+    def __init__(self, limit):
+        self.limit = limit
+
+    def __iter__(self):
+        # Create and return a NEW iterator every time.
+        return MyNumbersIterator(self.limit)
+
+
+numbers = MyNumbers(3)
+
+print("First iteration:")
+for num in numbers:
+    print(num)
+
+print("Second iteration:")
+for num in numbers:
+    print(num)
+
+print("Third iteration:")
 for num in numbers:
     print(num)
