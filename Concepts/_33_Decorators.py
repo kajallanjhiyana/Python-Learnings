@@ -16,16 +16,30 @@
 #! "A decorator is a function that takes another function as an argument, adds or modifies its behaviour, and returns a function without modifying the original function's source code."
 #* With Decorator
 
+# def my_decorator(func):
+#     def wrapper():
+#         print("Before Execution")
+#         func()
+#         print("After Execution")
+#     return wrapper
+
+# @my_decorator
+# def greet():
+#     print("Hello")
+
+# greet()
+# @my_decorator is syntactic sugar for greet = my_decorator(greet).
+
 def my_decorator(func):
-    def wrapper():
+    def wrapper(*args, **kwargs):
         print("Before Execution")
-        func()
+        result = func(*args, **kwargs)
         print("After Execution")
+        return result
     return wrapper
 
 @my_decorator
-def greet():
-    print("Hello")
+def greet(name):
+    print(f"Hello {name}")
 
-greet()
-# @my_decorator is syntactic sugar for greet = my_decorator(greet).
+greet("kajal")
