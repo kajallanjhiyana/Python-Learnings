@@ -6,7 +6,7 @@ This repository is useful for **Python beginners, students, self-learners, and a
 
 ## 📚 What's Included
 
-* 🧠 **Concepts** — Python fundamentals explained while learning
+* 🧠 **Concepts** — Python fundamentals explained while learning, grouped into topic folders such as `basics`, `functions`, and `oop`
 * 📝 **Worksheets** — Practice questions to strengthen understanding
 * 🧪 **Tests** — Test your knowledge after learning a topic
 * 💻 **Python Files** — Hands-on coding examples and exercises
